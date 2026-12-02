@@ -98,8 +98,9 @@ class PengajuanSakitController extends BaseApiController
 
     public function delete(int $id)
     {
+        if(($this->user()['peran']??'')!=='wali_kelas')return $this->respond(['message'=>'Pengajuan hanya dapat dihapus oleh wali kelas.'],403);
         $query=$this->visibleQuery();
-        if(!$query)return $this->respond(['message'=>'Pengajuan hanya dapat dihapus oleh orangtua atau wali kelas.'],403);
+        if(!$query)return $this->respond(['message'=>'Pengajuan hanya dapat dihapus oleh wali kelas.'],403);
         $row=$query->select('p.*,s.nama_lengkap')->where('p.id',$id)->get()->getRowArray();
         if(!$row)return $this->respond(['message'=>'Pengajuan tidak ditemukan.'],404);
 

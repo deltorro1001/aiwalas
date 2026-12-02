@@ -47,7 +47,7 @@
       if(heading)heading.appendChild(controls);
       var note=heading&&heading.querySelector('p');if(note)note.id='attendanceViewSummary';
       var error=document.createElement('p');error.id='attendanceViewError';error.className='login-error';error.setAttribute('role','alert');table.insertBefore(error,table.querySelector('.table-wrap'));
-      document.getElementById('attendanceViewDate').onchange=function(){if(!this.value||!this.validity.valid){this.value=selectedDate;return}selectedDate=this.value;loadedKey='';actionState();updateHeading();refresh()};
+      document.getElementById('attendanceViewDate').onchange=function(){if(!this.value||!this.validity.valid){this.value=selectedDate;return}selectedDate=this.value;document.dispatchEvent(new CustomEvent('aiwalas:attendance-date-changed',{detail:{date:selectedDate}}));loadedKey='';actionState();updateHeading();refresh()};
       document.getElementById('attendanceSortFilter').onchange=function(){selectedFilter=this.value;if(loadedKey===key())paint();else refresh()};
     }
     updateHeading();actionState();if(loadedKey===key())paint();refresh();

@@ -23,7 +23,7 @@
 <?= $this->renderSection('content') ?>
 <script src='<?= base_url('assets/student-details.js?v=20260911') ?>'></script>
 <script>window.AIWalasSchoolCalendar=<?= json_encode(\App\Libraries\SchoolCalendar::clientData(), JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT) ?>;</script>
-<script src='<?= base_url('assets/school-calendar.js?v=20261102-report-attendance-blue') ?>'></script>
+<script src='<?= base_url('assets/school-calendar.js?v=20261202-no-lesson-agendas') ?>'></script>
 <script src='<?= base_url('assets/academic-subjects.js?v=20261028-wahyu-grade-source') ?>'></script>
 <script>window.AIWalasGradeComponentLabels=<?= json_encode(\App\Libraries\GradeComponents::labels()) ?>;</script>
 <script src='<?= base_url('assets/grade-components.js?v=20261029-tasks-six') ?>'></script>
@@ -31,7 +31,7 @@
 <script src='<?= base_url('assets/family-questions.js?v=20261103-specific-parents') ?>'></script>
 <script src='<?= base_url('assets/student-name-matching.js?v=20261105-nicknames') ?>'></script>
 <script src='<?= base_url('assets/address-questions.js?v=20261105-nicknames') ?>'></script>
-<script src='<?= base_url('assets/app.js?v=20261118-monday-no-ceremony') ?>'></script>
+<script src='<?= base_url('assets/app.js?v=20261202-no-lesson-agendas') ?>'></script>
 <script src='<?= base_url('assets/walas-assessment.js?v=20261120-gateway-pending') ?>'></script>
 <script src='https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js'></script>
 <script src='<?= base_url('assets/student-qr-attendance.js?v=20261102-report-attendance-blue') ?>'></script>
@@ -49,7 +49,7 @@
 <script src='<?= base_url('assets/ledger-import.js?v=20261010-mapel-guru-update') ?>'></script>
 <script src='<?= base_url('assets/ledger-page.js?v=20260918-name-left') ?>'></script>
 <script src='<?= base_url('assets/hud-chart.js?v=20261022-student-summary') ?>'></script>
-<script src='<?= base_url('assets/dashboard-summary.js?v=20261118-monday-no-ceremony') ?>'></script>
+<script src='<?= base_url('assets/dashboard-summary.js?v=20261202-no-lesson-agendas') ?>'></script>
 <script src='https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js'></script>
 <script src='<?= base_url('assets/attendance-ui.js?v=20261102-report-attendance-blue') ?>'></script>
 <script src='<?= base_url('assets/attendance-live.js?v=20261030-teacher-read') ?>'></script>
@@ -90,7 +90,7 @@
 <script src='<?= base_url('assets/student-sidebar.js?v=20261029-journal-read') ?>'></script>
 <script src='<?= base_url('assets/teacher-sidebar.js?v=20261028-camera-label') ?>'></script>
 <script src='<?= base_url('assets/teacher-schedule-card.js?v=20260923-weekly-subject') ?>'></script>
-<script src='<?= base_url('assets/student-home-force.js?v=20261031-present-black') ?>'></script>
+<script src='<?= base_url('assets/student-home-force.js?v=20261202-no-lesson-agendas') ?>'></script>
 <script src='<?= base_url('assets/student-grades-access.js?v=20260921-access') ?>'></script>
 <script src='<?= base_url('assets/student-grades-vertical.js?v=20261029-tasks-six') ?>'></script>
 <script src='<?= base_url('assets/student-welcome-name.js?v=20260922-name') ?>'></script>
@@ -154,7 +154,7 @@
 <script src='<?= base_url('assets/help-collage.js?v=20261120-collage-retry') ?>'></script>
 <script src='<?= base_url('assets/help-class-recap.js?v=20261120-unlimited-history') ?>'></script>
 <script src='<?= base_url('assets/help-discipline-lateness.js?v=20261120-gateway-pending') ?>'></script>
-<script src='<?= base_url('assets/academic-calendar.js?v=20261118-monday-no-ceremony') ?>'></script>
+<script src='<?= base_url('assets/academic-calendar.js?v=20261202-no-lesson-agendas') ?>'></script>
 </body>
 </html>
 

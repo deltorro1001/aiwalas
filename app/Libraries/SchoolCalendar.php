@@ -6,6 +6,7 @@ final class SchoolCalendar
 {
     public const SPECIAL_HOLIDAYS=['2026-08-17'=>'Libur sekolah.','2026-08-18'=>'Libur sekolah.','2026-08-25'=>'Libur sekolah.'];
     public const PJJ_DATES=['2026-08-27','2026-08-28','2026-09-07','2026-09-08'];
+    public const NO_LESSON_AGENDAS=['Asesmen Akhir Semester','Asesmen Tengah Semester','Pekan Remedial & Pengayaan','Class Meeting'];
 
     private static ?array $entries=null;
     public static function reset(): void {self::$entries=null;}
@@ -29,6 +30,7 @@ final class SchoolCalendar
     public static function specialHolidayDates(): array {return array_keys(array_filter(self::entries(),static fn($row)=>$row['dampak_absensi']==='Libur'));}
     public static function attendanceOverrideDates(): array {return array_keys(array_filter(self::entries(),static fn($row)=>in_array($row['dampak_absensi'],['Libur','PJJ','TanpaAbsen'],true)));}
     public static function isPjj(string $date): bool {return (self::entries()[$date]['dampak_absensi']??'')==='PJJ';}
+    public static function isNoLessonDay(string $date): bool {return in_array(self::entries()[$date]['jenis']??'',self::NO_LESSON_AGENDAS,true);}
     public static function isNoCeremonyMonday(string $date): bool
     {
         $entry=self::entries()[$date]??null;
@@ -99,6 +101,8 @@ final class SchoolCalendar
             'judul'=>$entry['judul']??($status==='Libur'?'Libur akhir pekan':'Hari sekolah'),
             'jenis'=>$entry['jenis']??($status==='Libur'?'Akhir Pekan':'Hari Sekolah'),
             'keterangan'=>$entry?implode('. ',array_filter([$entry['judul'],$entry['keterangan']??''],static fn($value)=>$value!=='')):($status==='Libur'?'Libur akhir pekan (Sabtu dan Minggu).':'Hari sekolah'),
+            'jadwal_mapel_berlaku'=>!self::isNoLessonDay($date),
+            'pesan_otomatis_guru_berlaku'=>!self::isNoLessonDay($date),
             'agenda'=>$entry,'dampak_absensi'=>$entry['dampak_absensi']??($status??'Normal')];
     }
 }

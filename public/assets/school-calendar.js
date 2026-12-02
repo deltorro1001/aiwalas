@@ -9,6 +9,7 @@
   function holiday(date){return attendanceOverride(date)==='Libur'}
   function pjj(date){return attendanceOverride(date)==='PJJ'}
   function reportDay(date){return !!entry(date)&&entry(date).jenis==='Hari Pengambilan Raport'}
+  function noLessonDay(date){return !!entry(date)&&['Asesmen Akhir Semester','Asesmen Tengah Semester','Pekan Remedial & Pengayaan','Class Meeting'].indexOf(entry(date).jenis)>=0}
   function withoutAttendance(date){return reportDay(date)||(!!entry(date)&&entry(date).dampak_absensi==='TanpaAbsen')}
   function specialHoliday(date){var e=entry(date);return !!e&&e.dampak_absensi==='Libur'}
   function refresh(){
@@ -23,7 +24,7 @@
   function setData(next){if(!next||!next.entries)return;var key=JSON.stringify(next.entries);data=next;window.AIWalasSchoolCalendar=data;refresh();if(key!==signature){signature=key;document.dispatchEvent(new CustomEvent('aiwalas:calendar-updated'))}}
   function sync(){if(loading||!window.currentRole||!window.currentUser||typeof window.authRequest!=='function'||document.hidden)return;loading=true;var user=window.currentUser.id;window.authRequest('api/kalender-akademik',{cache:'no-store'}).then(function(result){if(window.currentUser&&window.currentUser.id===user&&window.currentRole)setData(result.data)}).catch(function(){}).finally(function(){loading=false})}
   signature=JSON.stringify(data.entries||{});
-  window.AIWalasCalendar={today:today,isWeekend:weekend,isHoliday:holiday,isSpecialHoliday:specialHoliday,isPjj:pjj,isReportDay:reportDay,isWithoutAttendance:withoutAttendance,attendanceOverride:attendanceOverride,entry:entry,getData:function(){return data},setData:setData,sync:sync,refresh:refresh};
+  window.AIWalasCalendar={today:today,isWeekend:weekend,isHoliday:holiday,isSpecialHoliday:specialHoliday,isPjj:pjj,isReportDay:reportDay,isNoLessonDay:noLessonDay,isWithoutAttendance:withoutAttendance,attendanceOverride:attendanceOverride,entry:entry,getData:function(){return data},setData:setData,sync:sync,refresh:refresh};
   var root=document.getElementById('pageContent');if(root)new MutationObserver(refresh).observe(root,{childList:true,subtree:true});
   var login=document.getElementById('loginScreen');if(login)new MutationObserver(function(){refresh();sync()}).observe(login,{attributes:true,attributeFilter:['class']});
   document.addEventListener('visibilitychange',function(){refresh();sync()});setInterval(function(){refresh();sync()},30000);setTimeout(refresh,0);

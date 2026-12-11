@@ -103,6 +103,7 @@ $routes->post('api/notifikasi', 'Api\NotifikasiController::create', ['filter' =>
 $routes->patch('api/notifikasi/(:num)/baca', 'Api\NotifikasiController::read/$1', ['filter' => 'auth']);
 $routes->patch('api/notifikasi/baca-semua', 'Api\NotifikasiController::readAll', ['filter' => 'auth']);
 $routes->get('api/laporan', 'Api\LaporanController::index', ['filter' => ['auth', 'role:wali_kelas']]);
+$routes->put('api/laporan/kurikulum', 'Api\LaporanController::saveCurriculum', ['filter' => ['auth', 'role:wali_kelas']]);
 $routes->post('api/laporan/kirim-pdf', 'Api\LaporanFileController::sendReport', ['filter' => ['auth', 'role:wali_kelas']]);
 $routes->post('api/laporan/pdf-upload', 'Api\LaporanFileController::startUpload', ['filter' => ['auth', 'role:wali_kelas']]);
 $routes->post('api/laporan/pdf-upload/(:segment)', 'Api\LaporanFileController::uploadChunk/$1', ['filter' => ['auth', 'role:wali_kelas']]);

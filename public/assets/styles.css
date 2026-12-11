@@ -739,4 +739,12 @@
   .report-page .report-table th { border-color: #dce4e9 !important; }
   .report-page .report-table .report-student-group td { border-top-color: #b9d8d8 !important; }
   .report-page .report-table .report-wrap-item { border-bottom-color: #dce4e9 !important; }
+  #reportDaya .report-letterhead h2 {
+    white-space: nowrap !important;
+    overflow-wrap: normal !important;
+    word-break: keep-all !important;
+    max-width: none !important;
+    font-size: 11px !important;
+    letter-spacing: 0 !important;
+  }
 }

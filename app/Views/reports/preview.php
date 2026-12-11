@@ -6,7 +6,7 @@
   <meta name="csrf-token" content="<?= csrf_hash() ?>">
   <base href="<?= esc(base_url(), 'attr') ?>">
   <title>Preview Laporan Wali Kelas - AIWalas</title>
-  <link rel="stylesheet" href="<?= base_url('assets/styles.css?v=20261211-report-export-colors') ?>">
+  <link rel="stylesheet" href="<?= base_url('assets/styles.css?v=20261211-report-title-nowrap') ?>">
   <link rel="stylesheet" href="<?= base_url('assets/reports-preview.css?v=20261211-report-attendance-heading-white') ?>">
 </head>
 <body class="report-preview-body">

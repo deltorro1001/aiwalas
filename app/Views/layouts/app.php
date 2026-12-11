@@ -6,7 +6,7 @@
   <meta name='csrf-token' content='<?= csrf_hash() ?>'>
   <title>AIWalas</title>
   <link rel='stylesheet' href='<?= base_url('assets/photo-uploads.css?v=20261028-single-page') ?>'>
-  <link rel='stylesheet' href='<?= base_url('assets/styles.css?v=20261211-report-attendance-range') ?>'>
+  <link rel='stylesheet' href='<?= base_url('assets/styles.css?v=20261211-fixed-curriculum-target') ?>'>
 <style>.workspace-switch .chevron{display:none!important}</style>
 <style>@media print{#sendReportToTeacher,#modalBackdrop{display:none!important}}</style>
 <style>.grid-stats .absence-summary-card{min-height:190px!important;padding:15px 16px!important}.grid-stats .absence-summary-card .stat-number{font-size:25px!important;margin-top:6px!important}.grid-stats .absence-summary-card .stat-note{font-size:9px!important;white-space:nowrap}.grid-stats .absence-summary-card .absence-summary-list{margin-top:7px!important;gap:4px!important}.grid-stats .absence-summary-card .absence-summary-row{font-size:8px!important;line-height:1.15!important}.grid-stats .absence-summary-card .absence-summary-row strong{font-size:8px!important;white-space:nowrap!important}</style>
@@ -31,7 +31,7 @@
 <script src='<?= base_url('assets/family-questions.js?v=20261103-specific-parents') ?>'></script>
 <script src='<?= base_url('assets/student-name-matching.js?v=20261105-nicknames') ?>'></script>
 <script src='<?= base_url('assets/address-questions.js?v=20261105-nicknames') ?>'></script>
-<script src='<?= base_url('assets/app.js?v=20261211-report-attendance-range') ?>'></script>
+<script src='<?= base_url('assets/app.js?v=20261211-fixed-curriculum-target') ?>'></script>
 <script src='<?= base_url('assets/walas-assessment.js?v=20261120-gateway-pending') ?>'></script>
 <script src='https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js'></script>
 <script src='<?= base_url('assets/student-qr-attendance.js?v=20261102-report-attendance-blue') ?>'></script>
@@ -155,7 +155,7 @@
 <script src='<?= base_url('assets/help-class-recap.js?v=20261120-unlimited-history') ?>'></script>
 <script src='<?= base_url('assets/help-discipline-lateness.js?v=20261120-gateway-pending') ?>'></script>
 <script src='<?= base_url('assets/academic-calendar.js?v=20261202-no-lesson-agendas') ?>'></script>
-<script src='<?= base_url('assets/reports-edit.js?v=20261211-report-attendance-range') ?>'></script>
+<script src='<?= base_url('assets/reports-edit.js?v=20261211-fixed-curriculum-target') ?>'></script>
 </body>
 </html>
 

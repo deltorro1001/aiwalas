@@ -24,7 +24,7 @@
       Array.prototype.forEach.call(daya.tBodies[0].rows,function(row){
         if(row.cells.length<9)return;
         var subject=findSubject(row.cells[1].textContent.trim());if(!subject)return;
-        if(subject.laporan_kurikulum_id){row.cells[6].textContent=subject.elemen_rencana||'';row.cells[7].textContent=subject.elemen_terlaksana||'';row.cells[8].textContent=subject.target_kurikulum||'';}
+        if(subject.laporan_kurikulum_id){row.cells[6].textContent=subject.elemen_rencana||'';row.cells[7].textContent=subject.elemen_terlaksana||'';row.cells[8].textContent='100%';}
       });
     }
     if(walas){
@@ -45,7 +45,7 @@
     document.getElementById('applyReportAttendanceRange').onclick=function(){var apply=this,from=document.getElementById('reportAttendanceFrom').value,to=document.getElementById('reportAttendanceTo').value;if(!from||!to||from>to){toast('Tanggal mulai dan tanggal akhir harus valid.');return}apply.disabled=true;authRequest('api/laporan/absensi?kelas_id='+encodeURIComponent(window.activeClassId)+'&tanggal_mulai='+encodeURIComponent(from)+'&tanggal_selesai='+encodeURIComponent(to),{cache:'no-store'}).then(function(result){var byNis={};((result.data&&result.data.siswa)||[]).forEach(function(row){byNis[String(row.nis).trim().replace(/[.]0$/,'')]={sakit:Number(row.sakit)||0,izin:Number(row.izin)||0,alpha:Number(row.alpha)||0}});localStorage.setItem(rangeKey,JSON.stringify({from:from,to:to,byNis:byNis}));closeModal();if(window.AIWalasPages&&window.AIWalasPages.reports)window.AIWalasPages.reports();else window.render();toast('Rekap absensi '+from+' hingga '+to+' diterapkan pada laporan.')}).catch(function(error){apply.disabled=false;toast(error.message||'Rekap absensi gagal dimuat.')})};
     document.getElementById('saveReportCurriculum').onclick=function(){
       var save=this,subject=subjects.find(function(row){return String(row.id)===select.value}),planned=document.getElementById('report-elemen_rencana').value,done=document.getElementById('report-elemen_terlaksana').value;if(!subject||planned===''||done===''||Number(planned)<0||Number(done)<0){toast('Pilih mata pelajaran dan isi angka elemen yang valid.');return}save.disabled=true;
-      authRequest('api/laporan/kurikulum',{method:'PUT',body:JSON.stringify({kelas_id:window.activeClassId,semester:semester(),mata_pelajaran_id:subject.id,elemen_rencana:planned,elemen_terlaksana:done,target_kurikulum:subject.target_kurikulum||''})})
+      authRequest('api/laporan/kurikulum',{method:'PUT',body:JSON.stringify({kelas_id:window.activeClassId,semester:semester(),mata_pelajaran_id:subject.id,elemen_rencana:planned,elemen_terlaksana:done,target_kurikulum:'100%'})})
         .then(function(result){closeModal();reportData=null;loadedKey='';toast(result.message||'Data laporan tersimpan.');apiReport()})
         .catch(function(error){save.disabled=false;toast(error.message||'Data laporan gagal disimpan.')});
     };

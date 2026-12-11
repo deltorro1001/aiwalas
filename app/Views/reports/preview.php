@@ -6,8 +6,8 @@
   <meta name="csrf-token" content="<?= csrf_hash() ?>">
   <base href="<?= esc(base_url(), 'attr') ?>">
   <title>Preview Laporan Wali Kelas - AIWalas</title>
-  <link rel="stylesheet" href="<?= base_url('assets/styles.css?v=20261010-edit-student-scroll-v2') ?>">
-  <link rel="stylesheet" href="<?= base_url('assets/reports-preview.css?v=20261011-centered-capture') ?>">
+  <link rel="stylesheet" href="<?= base_url('assets/styles.css?v=20261211-report-subject-border-preview') ?>">
+  <link rel="stylesheet" href="<?= base_url('assets/reports-preview.css?v=20261211-report-subject-border-preview') ?>">
 </head>
 <body class="report-preview-body">
   <main class="report-preview-page">

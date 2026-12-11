@@ -74,4 +74,31 @@ class AkademikController extends BaseApiController
         $db->transComplete();
         return $this->respond(['ok'=>$db->transStatus()],$db->transStatus()?200:500);
     }
+
+    public function deleteComponent()
+    {
+        $user=$this->currentUser();
+        if(($user['peran']??'')!=='guru')return $this->respond(['ok'=>false,'message'=>'Hanya guru mata pelajaran yang dapat menghapus komponen nilainya.'],403);
+        $p=$this->payload();
+        $ctx=$this->context($p);
+        if(!$ctx)return $this->respond(['ok'=>false,'message'=>'Kelas atau semester tidak dapat diakses.'],403);
+        [$class,$semester,$subjects]=$ctx;
+        $subject=(int)($p['mata_pelajaran_id']??0);
+        $component=\App\Libraries\GradeComponents::key($p['komponen']??null);
+        if(!$component||!in_array($subject,array_column($subjects,'id')))return $this->respond(['ok'=>false,'message'=>'Mata pelajaran atau komponen tidak valid.'],422);
+
+        $db=db_connect();
+        $rows=$db->table('komponen_nilai')->where(['kelas_id'=>$class,'mata_pelajaran_id'=>$subject,'aktif'=>1])->get()->getResultArray();
+        $matches=array_values(array_filter($rows,static fn($row)=>\App\Libraries\GradeComponents::key($row['nama_komponen'])===$component));
+        if(!$matches)return $this->respond(['ok'=>false,'message'=>'Komponen nilai belum memiliki data untuk dihapus.'],404);
+        $ids=array_map('intval',array_column($matches,'id'));
+
+        $db->transBegin();
+        $db->query('SELECT id FROM kelas WHERE id=? FOR UPDATE',[$class]);
+        $db->table('student_grade_dispatches')->whereIn('komponen_nilai_id',$ids)->where('semester',$semester)->where('status','pending')->update(['status'=>'cancelled','result_note'=>'Dibatalkan karena komponen nilai dihapus.']);
+        $db->table('nilai_siswa')->whereIn('komponen_nilai_id',$ids)->where('semester',$semester)->delete();
+        if($db->transStatus()===false){$db->transRollback();return $this->respond(['ok'=>false,'message'=>'Komponen nilai gagal dihapus. Silakan coba kembali.'],500);}
+        $db->transCommit();
+        return $this->respond(['ok'=>true,'message'=>'Seluruh nilai '.$component.' untuk semester '.$semester.' berhasil dihapus.']);
+    }
 }

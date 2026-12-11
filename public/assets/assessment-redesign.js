@@ -45,7 +45,10 @@
     }).join('');
     return '<section class="panel table-panel"><div class="panel-head"><div><h2>Rekap Nilai</h2><p>Kolom tampil sesuai komponen yang sudah disimpan.</p></div><span class="pill teal">' + studentsList().length + ' siswa</span></div>' +
       '<div class="score-sheet-wrap assessment-table-wrap"><table class="score-sheet assessment-table"><thead><tr><th>Nama Siswa</th>' +
-      columns.map(function (column) { return '<th>' + esc(window.academicComponentLabel(column)) + '</th>'; }).join('') +
+      columns.map(function (column) {
+        var action=window.currentRole==='teacher'&&components.indexOf(column)>=0?'<button type="button" class="assessment-component-delete" data-delete-component="'+esc(column)+'" aria-label="Hapus komponen '+esc(window.academicComponentLabel(column))+'">Hapus</button>':'';
+        return '<th>' + esc(window.academicComponentLabel(column)) + (action?'<br>'+action:'') + '</th>';
+      }).join('') +
       '</tr></thead><tbody>' + rows + '</tbody></table></div></section>';
   }
   function downloadTemplate() {
@@ -194,6 +197,16 @@
     });
     document.getElementById('exportAssessmentTemplate').onclick = downloadTemplate;
     document.getElementById('openAssessmentInput').onclick = openInputModal;
+    document.querySelectorAll('[data-delete-component]').forEach(function(button){
+      button.onclick=function(){
+        var component=button.dataset.deleteComponent,semester=window.activeSemester||'Ganjil',subject=window.academicSubjectLabel(remoteSubject.nama_mata_pelajaran);
+        if(!window.confirm('Hapus seluruh nilai '+window.academicComponentLabel(component)+' untuk mata pelajaran '+subject+' pada semester '+semester+'? Nilai siswa pada komponen ini akan terhapus permanen.'))return;
+        button.disabled=true;
+        authRequest('api/akademik/komponen',{method:'DELETE',body:JSON.stringify({kelas_id:window.activeClassId,semester:semester,mata_pelajaran_id:remoteSubject.id,komponen:component})})
+          .then(function(result){toast(result.message||'Komponen nilai berhasil dihapus.');renderAssessment()})
+          .catch(function(error){button.disabled=false;toast(error.message||'Komponen nilai gagal dihapus.')});
+      };
+    });
   }
   function renderAssessment() {
     var version=++requestVersion, classId=window.activeClassId, semester=window.activeSemester||'Ganjil';

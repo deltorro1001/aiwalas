@@ -114,7 +114,7 @@
       .finally(function(){if(button){button.disabled=false;button.textContent='Masuk ke AIWalas'}});
   },true);
 })();
-</script><script src='<?= base_url('assets/assessment-redesign.js?v=20261029-tasks-six') ?>'></script>
+</script><script src='<?= base_url('assets/assessment-redesign.js?v=20261211-teacher-delete-grade-component') ?>'></script>
 <script src='<?= base_url('assets/semester-context.js?v=20261028-secretary-menus') ?>'></script>
 <script src='<?= base_url('assets/ledger-live.js?v=20260930-final2') ?>'></script>
 <script src='<?= base_url('assets/attendance-realtime.js?v=20261021-date-filter') ?>'></script>

@@ -31,7 +31,7 @@
 <script src='<?= base_url('assets/family-questions.js?v=20261103-specific-parents') ?>'></script>
 <script src='<?= base_url('assets/student-name-matching.js?v=20261105-nicknames') ?>'></script>
 <script src='<?= base_url('assets/address-questions.js?v=20261105-nicknames') ?>'></script>
-<script src='<?= base_url('assets/app.js?v=20261211-report-attitude-rules') ?>'></script>
+<script src='<?= base_url('assets/app.js?v=20261211-report-instructions-formula') ?>'></script>
 <script src='<?= base_url('assets/walas-assessment.js?v=20261120-gateway-pending') ?>'></script>
 <script src='https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js'></script>
 <script src='<?= base_url('assets/student-qr-attendance.js?v=20261102-report-attendance-blue') ?>'></script>

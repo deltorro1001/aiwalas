@@ -6,7 +6,7 @@
   <meta name='csrf-token' content='<?= csrf_hash() ?>'>
   <title>AIWalas</title>
   <link rel='stylesheet' href='<?= base_url('assets/photo-uploads.css?v=20261028-single-page') ?>'>
-  <link rel='stylesheet' href='<?= base_url('assets/styles.css?v=20261211-fixed-curriculum-target') ?>'>
+  <link rel='stylesheet' href='<?= base_url('assets/styles.css?v=20261211-report-export-colors') ?>'>
 <style>.workspace-switch .chevron{display:none!important}</style>
 <style>@media print{#sendReportToTeacher,#modalBackdrop{display:none!important}}</style>
 <style>.grid-stats .absence-summary-card{min-height:190px!important;padding:15px 16px!important}.grid-stats .absence-summary-card .stat-number{font-size:25px!important;margin-top:6px!important}.grid-stats .absence-summary-card .stat-note{font-size:9px!important;white-space:nowrap}.grid-stats .absence-summary-card .absence-summary-list{margin-top:7px!important;gap:4px!important}.grid-stats .absence-summary-card .absence-summary-row{font-size:8px!important;line-height:1.15!important}.grid-stats .absence-summary-card .absence-summary-row strong{font-size:8px!important;white-space:nowrap!important}</style>
@@ -57,7 +57,7 @@
 <script src='<?= base_url('assets/assistant-sidebar.js?v=20261028-secretary-menus') ?>'></script>
 <script src='<?= base_url('assets/attendance-recap-detail.js?v=20261028-secretary-menus') ?>'></script>
 <script src='<?= base_url('assets/reports-tabs.js?v=20260914c') ?>'></script>
-<script src='<?= base_url('assets/reports-teacher-share.js?v=20261011-two-reports') ?>'></script>
+<script src='<?= base_url('assets/reports-teacher-share.js?v=20261211-help-send-pdf') ?>'></script>
 <script src='<?= base_url('assets/schedule-actions.js?v=20260918-observer-fix') ?>'></script>
 <script src='<?= base_url('assets/maintenance-ui.js?v=20260919-fix') ?>'></script>
 <script>
@@ -154,6 +154,7 @@
 <script src='<?= base_url('assets/help-collage.js?v=20261120-collage-retry') ?>'></script>
 <script src='<?= base_url('assets/help-class-recap.js?v=20261120-unlimited-history') ?>'></script>
 <script src='<?= base_url('assets/help-discipline-lateness.js?v=20261120-gateway-pending') ?>'></script>
+<script src='<?= base_url('assets/help-report-pdf.js?v=20261211-help-send-pdf') ?>'></script>
 <script src='<?= base_url('assets/academic-calendar.js?v=20261202-no-lesson-agendas') ?>'></script>
 <script src='<?= base_url('assets/reports-edit.js?v=20261211-report-attitude-rules') ?>'></script>
 </body>

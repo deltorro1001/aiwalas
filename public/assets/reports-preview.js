@@ -6,12 +6,18 @@
   var button = document.getElementById('sendReportPdf');
   var status = document.getElementById('reportPreviewStatus');
   var error = document.getElementById('reportShareError');
-  var teachers = [], pdf = null, snapshot = null, sending = false, objectUrl = null;
+  var teachers = [], pdf = null, snapshot = null, sending = false, objectUrl = null, teachersLoaded = false, autoSendStarted = false;
   function phone(value) { var n = String(value || '').replace(/\D/g, ''); if (n.charAt(0) === '0') n = '62' + n.slice(1); return /^62\d{8,15}$/.test(n) ? n : ''; }
   function chosen() { return teachers.find(function (teacher) { return String(teacher.id) === select.value; }); }
   function update() {
     var teacher = chosen(); phoneInput.value = teacher ? phone(teacher.nomor_hp) : '';
     button.disabled = sending || !pdf || !teacher || !phoneInput.value;
+  }
+  function autoSendIfReady() {
+    var target=snapshot&&snapshot.autoRecipient;if(!target||!pdf||!teachersLoaded||autoSendStarted)return;
+    autoSendStarted=true;var destination=phone(target.phone),matches=teachers.filter(function(teacher){return phone(teacher.nomor_hp)===destination});
+    if(!destination||matches.length!==1){error.textContent='Penerima perintah tidak ditemukan tepat satu kali pada data guru yang dapat menerima PDF.';status.textContent='PDF sudah dibuat, tetapi belum dikirim. Periksa data nomor guru.';return}
+    select.value=String(matches[0].id);update();status.textContent='PDF selesai dibuat. Mengirim langsung ke '+matches[0].nama_lengkap+' melalui Gateway…';button.click();
   }
   function request(url, options) {
     return fetch(url, Object.assign({ credentials: 'same-origin', headers: { Accept: 'application/json' } }, options || {})).then(function (response) {
@@ -128,6 +134,7 @@
       root.parentElement.hidden = true;
       status.textContent = 'PDF siap: Daya Serap dan Laporan Walas. File yang dikirim sama dengan PDF pada preview ini.';
       update();
+      autoSendIfReady();
     });
   }
   select.onchange = function () { error.textContent = chosen() && !phone(chosen().nomor_hp) ? 'Nomor WhatsApp guru belum tersedia atau tidak valid.' : ''; update(); };
@@ -145,8 +152,8 @@
     teachers = (response.data || []).slice().sort(function (a, b) { return a.nama_lengkap.localeCompare(b.nama_lengkap, 'id'); });
     select.innerHTML = ''; select.add(new Option('Pilih guru penerima', ''));
     teachers.forEach(function (teacher) { select.add(new Option(teacher.nama_lengkap + (phone(teacher.nomor_hp) ? '' : ' - nomor belum tersedia'), teacher.id)); });
-    select.disabled = !teachers.length; if (!teachers.length) error.textContent = 'Belum ada guru penerima.'; update();
-  }).catch(function (reason) { error.textContent = reason.message; });
+    select.disabled = !teachers.length; if (!teachers.length) error.textContent = 'Belum ada guru penerima.'; teachersLoaded=true;update();autoSendIfReady();
+  }).catch(function (reason) { teachersLoaded=true;error.textContent = reason.message;autoSendIfReady(); });
   makePdf().catch(function (reason) { status.textContent = ''; error.textContent = reason.message || 'Preview PDF gagal dibuat.'; });
   window.addEventListener('pagehide', function () { if (objectUrl) URL.revokeObjectURL(objectUrl); });
 })();

@@ -6,7 +6,7 @@
   <meta name="csrf-token" content="<?= csrf_hash() ?>">
   <base href="<?= esc(base_url(), 'attr') ?>">
   <title>Preview Laporan Wali Kelas - AIWalas</title>
-  <link rel="stylesheet" href="<?= base_url('assets/styles.css?v=20261211-fixed-curriculum-target') ?>">
+  <link rel="stylesheet" href="<?= base_url('assets/styles.css?v=20261211-report-export-colors') ?>">
   <link rel="stylesheet" href="<?= base_url('assets/reports-preview.css?v=20261211-report-attendance-heading-white') ?>">
 </head>
 <body class="report-preview-body">
@@ -35,6 +35,6 @@
     ], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_SLASHES) ?>;
   </script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" integrity="sha512-GsLlZN/3F2ErC5ifS5QtgpiJtWd43JWSuIgh7mbzZ8zBps+dvLusV+eNQATqgA/HdeKFVgA5v3S/cIrLF7QnIg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-  <script src="<?= base_url('assets/reports-preview.js?v=20261011-no-blank-page') ?>"></script>
+  <script src="<?= base_url('assets/reports-preview.js?v=20261211-help-send-pdf') ?>"></script>
 </body>
 </html>

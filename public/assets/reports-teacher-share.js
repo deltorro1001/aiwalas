@@ -1,11 +1,11 @@
 (function () {
-  function openPreview() {
+  function openPreview(recipient) {
     var daya = document.getElementById('reportDaya');
     var report = document.getElementById('reportWalas');
-    if (!daya || !report || !window.activeClassId) { toast('Laporan belum siap. Buka kembali menu Laporan Wali Kelas.'); return; }
+    if (!daya || !report || !window.activeClassId) { toast('Laporan belum siap. Buka kembali menu Laporan Wali Kelas.'); return false; }
     var user = window.currentUser || {};
     var snapshot = {
-      html: daya.outerHTML + report.outerHTML, classId: window.activeClassId,
+      html: daya.outerHTML + report.outerHTML, classId: window.activeClassId, autoRecipient: recipient || null,
       user: String(user.id || user.username || ''), createdAt: Date.now()
     };
     try {
@@ -14,8 +14,10 @@
       var url = new URL('laporan/preview', document.baseURI);
       url.searchParams.set('report', id);
       window.location.assign(url.href);
-    } catch (error) { toast('Preview laporan gagal disiapkan: ' + error.message); }
+      return true;
+    } catch (error) { toast('Preview laporan gagal disiapkan: ' + error.message); return false; }
   }
+  window.openReportPdfForHelp = function (recipient) { if (window.currentRole !== 'walas') throw new Error('Perintah ini hanya tersedia untuk wali kelas.'); if(!openPreview(recipient))throw new Error('Preview PDF laporan belum dapat disiapkan.'); };
   function install() {
     if (window.currentRole !== 'walas' || window.page !== 'reports') return;
     var print = document.getElementById('downloadReportsPdf');
